@@ -8,7 +8,7 @@ import {
 	toggleFormat,
 	type RichTextValue,
 } from '@wordpress/rich-text';
-import { Icon, edit } from '@wordpress/icons';
+import { Icon, pencil } from '@wordpress/icons';
 /**
  * Plugin dependencies
  */
@@ -67,7 +67,7 @@ Object.keys( items ).forEach( ( key ) => {
 				<Fill name={ SLOT_NAME }>
 					<ToolbarButton
 						title={ item?.label ?? key }
-						icon={ <Icon icon={ edit } /> }
+						icon={ <Icon icon={ pencil } /> }
 						isActive={ isActive }
 						onClick={ onClick }
 					>

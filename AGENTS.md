@@ -27,10 +27,11 @@ PHPユニットテストはWordPress Playground CLIを標準経路として実�
 
 ### テスト
 
-- `npm run test:unit-js` — Jest（`tests/unit/jest.config.js`）
+- `npm run test:unit-js` — Vitest（`tests/unit/vitest.config.mjs`）。テスト関数は`vitest`から明示的にimportする
+- `npm run test:integration` — Vitestでブロックのfixtureテストを実行する（`tests/integration/vitest.config.mjs`）
 - `npm run test:unit-php` — WordPress Playground CLI上のWordPress 7.1／PHP 8.3でPHPUnitを実行する。Dockerは不要
 - `npm run wpenv:test:unit-php` — Docker上のwp-envでPHPUnitを実行する予備経路。`.wp-env.json`では`testsEnvironment: false`を指定し、開発用`cli`コンテナを使用する
-- Playground CLIの実行にはNode.js 20.18以降が必要。初回セットアップ・`composer.json`更新後はホスト側で`composer install`を実行する
+- 開発にはNode.js 22.22.2以降（`@wordpress/scripts`の要件）が必要。CIはNode.js 24を使用する。初回セットアップ・`composer.json`更新後はホスト側で`composer install`を実行する
 
 ### 翻訳
 

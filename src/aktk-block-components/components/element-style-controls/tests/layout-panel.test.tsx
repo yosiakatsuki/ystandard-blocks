@@ -1,9 +1,10 @@
+import { describe, it, expect, vi } from 'vitest';
 import React from 'react';
 import { fireEvent, render, screen, within } from '@testing-library/react';
 
 import { ElementLayoutPanel } from '../layout-panel';
 
-jest.mock( '@aktk/block-components/wp-controls/tools-panel', () => ( {
+vi.mock( '@aktk/block-components/wp-controls/tools-panel', () => ( {
 	ToolsPanel: ( { children }: { children: React.ReactNode } ) => children,
 	ToolsPanelItem: ( {
 		children,
@@ -21,7 +22,7 @@ describe( 'ElementLayoutPanel', () => {
 				label="見出しグループ（配置）"
 				panelId="layout-panel"
 				value={ undefined }
-				onChange={ jest.fn() }
+				onChange={ vi.fn() }
 			/>
 		);
 
@@ -53,7 +54,7 @@ describe( 'ElementLayoutPanel', () => {
 				label="見出しグループ（配置）"
 				panelId="layout-panel"
 				value={ { layout: { orientation: 'horizontal' } } }
-				onChange={ jest.fn() }
+				onChange={ vi.fn() }
 			/>
 		);
 
@@ -76,7 +77,7 @@ describe( 'ElementLayoutPanel', () => {
 	} );
 
 	it( '並び方向を戻しても保存済みの配置値を維持する', () => {
-		const onChange = jest.fn();
+		const onChange = vi.fn();
 		render(
 			<ElementLayoutPanel
 				label="見出しグループ（配置）"
@@ -103,7 +104,7 @@ describe( 'ElementLayoutPanel', () => {
 	} );
 
 	it( '既定値を選び直した場合は保存値を削除する', () => {
-		const onChange = jest.fn();
+		const onChange = vi.fn();
 		render(
 			<ElementLayoutPanel
 				label="見出しグループ（配置）"
@@ -141,7 +142,7 @@ describe( 'ElementLayoutPanel', () => {
 				label="見出しグループ（配置）"
 				panelId="layout-panel"
 				value={ undefined }
-				onChange={ jest.fn() }
+				onChange={ vi.fn() }
 			/>
 		);
 
@@ -166,7 +167,7 @@ describe( 'ElementLayoutPanel', () => {
 				label="見出しグループ（配置）"
 				panelId="layout-panel"
 				value={ { layout: { orientation: 'horizontal' } } }
-				onChange={ jest.fn() }
+				onChange={ vi.fn() }
 			/>
 		);
 

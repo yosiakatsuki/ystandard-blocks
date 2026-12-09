@@ -1,0 +1,68 @@
+# 依存パッケージの更新設定
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: monthly
+    open-pull-requests-limit: 5
+    groups:
+      npm-security:
+        applies-to: security-updates
+        patterns:
+          - '*'
+      npm-minor-patch:
+        applies-to: version-updates
+        update-types:
+          - minor
+          - patch
+        patterns:
+          - '*'
+    ignore:
+      # 4系は生成CSSがカスケードレイヤーに入り、WordPress本体のCSSに負けて表示が崩れるため据え置く.
+      - dependency-name: tailwindcss
+        update-types: [ 'version-update:semver-major' ]
+      # 16系で使用中のアイコン（pocket、amazon）が削除されたため据え置く.
+      - dependency-name: simple-icons
+        update-types: [ 'version-update:semver-major' ]
+      # @wordpress/babel-preset-default が Babel 7 前提のため据え置く.
+      - dependency-name: '@babel/core'
+        update-types: [ 'version-update:semver-major' ]
+
+  - package-ecosystem: composer
+    directory: /
+    schedule:
+      interval: monthly
+    open-pull-requests-limit: 5
+    groups:
+      composer-security:
+        applies-to: security-updates
+        patterns:
+          - '*'
+      composer-minor-patch:
+        applies-to: version-updates
+        update-types:
+          - minor
+          - patch
+        patterns:
+          - '*'
+    ignore:
+      # WordPressのテストライブラリがPHPUnit 9までにしか対応していないため据え置く.
+      - dependency-name: phpunit/phpunit
+        update-types: [ 'version-update:semver-major' ]
+      - dependency-name: yoast/phpunit-polyfills
+        update-types: [ 'version-update:semver-major' ]
+      # WordPress Coding Standards が PHP_CodeSniffer 3系にしか対応していないため据え置く.
+      - dependency-name: squizlabs/php_codesniffer
+        update-types: [ 'version-update:semver-major' ]
+      # テストするWordPressのバージョンに合わせて手動で更新する.
+      - dependency-name: wp-phpunit/wp-phpunit
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      github-actions:
+        patterns:
+          - '*'

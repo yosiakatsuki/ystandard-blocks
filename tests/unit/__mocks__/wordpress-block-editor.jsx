@@ -1,4 +1,4 @@
-const { jest: jestGlobals } = require( '@jest/globals' );
+import { vi } from 'vitest';
 
 const presetTokenToCssVar = ( value ) =>
 	'string' === typeof value && value.startsWith( 'var:preset|' )
@@ -7,7 +7,7 @@ const presetTokenToCssVar = ( value ) =>
 				.replaceAll( '|', '--' ) })`
 		: value;
 
-module.exports = {
+const blockEditorMock = {
 	RichText: {
 		Content: ( props ) => {
 			const { tagName, value, ...rest } = props;
@@ -28,7 +28,7 @@ module.exports = {
 	getFontSizeClass: ( fontSize ) => {
 		return fontSize ? `font-size-${ fontSize }` : '';
 	},
-	getComputedFluidTypographyValue: jestGlobals.fn( () => null ),
+	getComputedFluidTypographyValue: vi.fn( () => null ),
 	getTypographyClassesAndStyles: ( attributes ) => {
 		const typography = attributes?.style?.typography || {};
 		const { textAlign, ...styleValues } = typography;
@@ -82,7 +82,7 @@ module.exports = {
 							backgroundColor: presetTokenToCssVar(
 								color.background
 							),
-					  }
+						}
 					: {} ),
 				...( color.gradient
 					? { background: presetTokenToCssVar( color.gradient ) }
@@ -146,3 +146,19 @@ module.exports = {
 		<button onClick={ () => onChange( values ) }>change</button>
 	),
 };
+
+// 名前付き import で参照できるよう、モックの各項目を個別に公開する.
+export const {
+	RichText,
+	useBlockProps,
+	__experimentalGetGradientClass,
+	getColorClassName,
+	getFontSizeClass,
+	getComputedFluidTypographyValue,
+	getTypographyClassesAndStyles,
+	__experimentalGetColorClassesAndStyles,
+	__experimentalGetSpacingClassesAndStyles,
+	__experimentalGetBorderClassesAndStyles,
+	__experimentalSpacingSizesControl,
+	__experimentalBorderRadiusControl,
+} = blockEditorMock;

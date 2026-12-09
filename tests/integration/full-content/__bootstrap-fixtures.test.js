@@ -1,3 +1,4 @@
+import { describe, it, expect } from 'vitest';
 /**
  * fixture HTML を bootstrap するためのテストファイル
  *
@@ -178,7 +179,6 @@ describe( 'bootstrap fixture files', () => {
 	}
 
 	cases.forEach( ( testCase ) => {
-		// eslint-disable-next-line jest/valid-title
 		it( `bootstrap: ${ testCase.basename }`, () => {
 			const innerBlocks = ( testCase.innerBlocks || [] ).map(
 				( [ name, attributes ] ) => createBlock( name, attributes )
@@ -206,10 +206,7 @@ describe( 'bootstrap fixture files', () => {
 			);
 
 			const reSerialized = serialize( blocks ) + '\n';
-			writeBlockFixtureSerializedHTML(
-				testCase.basename,
-				reSerialized
-			);
+			writeBlockFixtureSerializedHTML( testCase.basename, reSerialized );
 
 			expect( normalized[ 0 ]?.isValid ).toBe( true );
 		} );

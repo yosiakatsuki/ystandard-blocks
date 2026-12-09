@@ -1,3 +1,4 @@
+import { describe, it, expect } from 'vitest';
 import { getInnerBlockSupportProps } from '../index';
 
 describe( 'getInnerBlockSupportProps', () => {

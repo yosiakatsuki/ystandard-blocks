@@ -42,7 +42,7 @@ export function Width( props ) {
 				desktop: width,
 				tablet: undefined,
 				mobile: undefined,
-		  };
+			};
 
 	return (
 		<>

@@ -1,3 +1,4 @@
+import { describe, it, expect } from 'vitest';
 import type { ResponsiveFontSize } from '@aktk/block-components/components/responsive-font-size-control';
 import type { ResponsiveSpacing } from '@aktk/block-components/components/responsive-spacing-control';
 

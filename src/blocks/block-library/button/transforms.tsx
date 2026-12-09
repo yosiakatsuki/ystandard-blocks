@@ -189,7 +189,7 @@ const transforms = {
 								topRight: `${ borderRadius }px`,
 								bottomLeft: `${ borderRadius }px`,
 								bottomRight: `${ borderRadius }px`,
-						  }
+							}
 						: undefined;
 
 				// アニメーション.

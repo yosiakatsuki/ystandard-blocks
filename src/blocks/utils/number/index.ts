@@ -11,8 +11,7 @@ import { toNumber as aktkToNumber } from '@aktk/block-components/utils/number';
 export function toNumber(
 	value: string | number,
 	option:
-		| undefined
-		| { min?: number; max?: number; default?: number } = undefined
+		undefined | { min?: number; max?: number; default?: number } = undefined
 ) {
 	return aktkToNumber( value, option );
 }

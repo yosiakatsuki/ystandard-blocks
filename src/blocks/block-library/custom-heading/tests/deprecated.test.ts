@@ -1,3 +1,4 @@
+import { describe, it, expect } from 'vitest';
 import { deprecatedV3253 } from '../deprecated/v3_25_3';
 
 describe( 'Custom Heading Block deprecated', () => {

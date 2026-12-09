@@ -1,9 +1,10 @@
+import { describe, it, expect, vi } from 'vitest';
 import React from 'react';
 import { fireEvent, render, screen } from '@testing-library/react';
 
 import { SubTextPanel } from '../inspector-controls/sub-text';
 
-jest.mock( '@aktk/block-components/components/panel', () => ( {
+vi.mock( '@aktk/block-components/components/panel', () => ( {
 	Panel: ( { children }: { children: React.ReactNode } ) => children,
 } ) );
 
@@ -12,7 +13,7 @@ describe( 'Custom Heading Block <SubTextPanel />', () => {
 		render(
 			<SubTextPanel
 				attributes={ { hasSubText: false } }
-				setAttributes={ jest.fn() }
+				setAttributes={ vi.fn() }
 			/>
 		);
 
@@ -31,7 +32,7 @@ describe( 'Custom Heading Block <SubTextPanel />', () => {
 	} );
 
 	it( 'サブテキストありを選ぶとhasSubTextを有効化する', () => {
-		const setAttributes = jest.fn();
+		const setAttributes = vi.fn();
 		render(
 			<SubTextPanel
 				attributes={ { hasSubText: false } }

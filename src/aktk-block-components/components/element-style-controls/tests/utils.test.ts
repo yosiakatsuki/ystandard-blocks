@@ -1,3 +1,4 @@
+import { describe, it, expect } from 'vitest';
 import { hasElementStyleValue, updateElementStyle } from '../utils';
 
 describe( 'element style controls utils', () => {

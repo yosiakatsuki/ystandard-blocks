@@ -1,6 +1,6 @@
-// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
-exports[`Custom Heading Block <Save /> snapshot 001: 最小限の属性 1`] = `
+exports[`Custom Heading Block <Save /> snapshot > 001: 最小限の属性 1`] = `
 <DocumentFragment>
   <h2
     class="ystdb-custom-heading"
@@ -10,7 +10,7 @@ exports[`Custom Heading Block <Save /> snapshot 001: 最小限の属性 1`] = `
 </DocumentFragment>
 `;
 
-exports[`Custom Heading Block <Save /> snapshot 002: レベル1の見出し 1`] = `
+exports[`Custom Heading Block <Save /> snapshot > 002: レベル1の見出し 1`] = `
 <DocumentFragment>
   <h1
     class="ystdb-custom-heading"
@@ -20,7 +20,7 @@ exports[`Custom Heading Block <Save /> snapshot 002: レベル1の見出し 1`] 
 </DocumentFragment>
 `;
 
-exports[`Custom Heading Block <Save /> snapshot 003: レベル3の見出し 1`] = `
+exports[`Custom Heading Block <Save /> snapshot > 003: レベル3の見出し 1`] = `
 <DocumentFragment>
   <h3
     class="ystdb-custom-heading"
@@ -30,7 +30,7 @@ exports[`Custom Heading Block <Save /> snapshot 003: レベル3の見出し 1`] 
 </DocumentFragment>
 `;
 
-exports[`Custom Heading Block <Save /> snapshot 004: プリセットフォントサイズの反映はBlock Supportsに任せる 1`] = `
+exports[`Custom Heading Block <Save /> snapshot > 004: プリセットフォントサイズの反映はBlock Supportsに任せる 1`] = `
 <DocumentFragment>
   <h2
     class="ystdb-custom-heading has-large-font-size"
@@ -40,7 +40,7 @@ exports[`Custom Heading Block <Save /> snapshot 004: プリセットフォント
 </DocumentFragment>
 `;
 
-exports[`Custom Heading Block <Save /> snapshot 005: 任意フォントサイズの反映はBlock Supportsに任せる 1`] = `
+exports[`Custom Heading Block <Save /> snapshot > 005: 任意フォントサイズの反映はBlock Supportsに任せる 1`] = `
 <DocumentFragment>
   <h2
     class="ystdb-custom-heading"
@@ -51,7 +51,7 @@ exports[`Custom Heading Block <Save /> snapshot 005: 任意フォントサイズ
 </DocumentFragment>
 `;
 
-exports[`Custom Heading Block <Save /> snapshot 006: レスポンシブフォントサイズ指定 1`] = `
+exports[`Custom Heading Block <Save /> snapshot > 006: レスポンシブフォントサイズ指定 1`] = `
 <DocumentFragment>
   <h2
     class="ystdb-custom-heading"
@@ -62,7 +62,7 @@ exports[`Custom Heading Block <Save /> snapshot 006: レスポンシブフォン
 </DocumentFragment>
 `;
 
-exports[`Custom Heading Block <Save /> snapshot 007: テキスト中央揃え 1`] = `
+exports[`Custom Heading Block <Save /> snapshot > 007: テキスト中央揃え 1`] = `
 <DocumentFragment>
   <h2
     class="ystdb-custom-heading has-text-align-center"
@@ -72,7 +72,7 @@ exports[`Custom Heading Block <Save /> snapshot 007: テキスト中央揃え 1`
 </DocumentFragment>
 `;
 
-exports[`Custom Heading Block <Save /> snapshot 008: テキスト右揃え 1`] = `
+exports[`Custom Heading Block <Save /> snapshot > 008: テキスト右揃え 1`] = `
 <DocumentFragment>
   <h2
     class="ystdb-custom-heading has-text-align-right"
@@ -82,7 +82,7 @@ exports[`Custom Heading Block <Save /> snapshot 008: テキスト右揃え 1`] =
 </DocumentFragment>
 `;
 
-exports[`Custom Heading Block <Save /> snapshot 010: 複数属性の組み合わせ 1`] = `
+exports[`Custom Heading Block <Save /> snapshot > 010: 複数属性の組み合わせ 1`] = `
 <DocumentFragment>
   <h3
     class="ystdb-custom-heading has-text-align-center has-large-font-size"
@@ -92,7 +92,7 @@ exports[`Custom Heading Block <Save /> snapshot 010: 複数属性の組み合わ
 </DocumentFragment>
 `;
 
-exports[`Custom Heading Block <Save /> snapshot 011: カスタムフォントサイズとレスポンシブフォントサイズの組み合わせ 1`] = `
+exports[`Custom Heading Block <Save /> snapshot > 011: カスタムフォントサイズとレスポンシブフォントサイズの組み合わせ 1`] = `
 <DocumentFragment>
   <h2
     class="ystdb-custom-heading has-text-align-center"
@@ -103,7 +103,7 @@ exports[`Custom Heading Block <Save /> snapshot 011: カスタムフォントサ
 </DocumentFragment>
 `;
 
-exports[`Custom Heading Block <Save /> snapshot 012: プリセットと任意フォントサイズの組み合わせ 1`] = `
+exports[`Custom Heading Block <Save /> snapshot > 012: プリセットと任意フォントサイズの組み合わせ 1`] = `
 <DocumentFragment>
   <h2
     class="ystdb-custom-heading has-large-font-size"
@@ -114,7 +114,7 @@ exports[`Custom Heading Block <Save /> snapshot 012: プリセットと任意フ
 </DocumentFragment>
 `;
 
-exports[`Custom Heading Block <Save /> snapshot 013: プリセットとレスポンシブフォントサイズの組み合わせ 1`] = `
+exports[`Custom Heading Block <Save /> snapshot > 013: プリセットとレスポンシブフォントサイズの組み合わせ 1`] = `
 <DocumentFragment>
   <h2
     class="ystdb-custom-heading has-large-font-size"
@@ -125,7 +125,7 @@ exports[`Custom Heading Block <Save /> snapshot 013: プリセットとレスポ
 </DocumentFragment>
 `;
 
-exports[`Custom Heading Block <Save /> snapshot 014: プリセット、任意値、レスポンシブ値の組み合わせ 1`] = `
+exports[`Custom Heading Block <Save /> snapshot > 014: プリセット、任意値、レスポンシブ値の組み合わせ 1`] = `
 <DocumentFragment>
   <h2
     class="ystdb-custom-heading has-large-font-size"
@@ -136,7 +136,7 @@ exports[`Custom Heading Block <Save /> snapshot 014: プリセット、任意値
 </DocumentFragment>
 `;
 
-exports[`Custom Heading Block <Save /> snapshot 015: レスポンシブフォントサイズ（desktopのみ） 1`] = `
+exports[`Custom Heading Block <Save /> snapshot > 015: レスポンシブフォントサイズ（desktopのみ） 1`] = `
 <DocumentFragment>
   <h2
     class="ystdb-custom-heading"
@@ -147,7 +147,7 @@ exports[`Custom Heading Block <Save /> snapshot 015: レスポンシブフォン
 </DocumentFragment>
 `;
 
-exports[`Custom Heading Block <Save /> snapshot 016: レスポンシブフォントサイズ（tabletのみ） 1`] = `
+exports[`Custom Heading Block <Save /> snapshot > 016: レスポンシブフォントサイズ（tabletのみ） 1`] = `
 <DocumentFragment>
   <h2
     class="ystdb-custom-heading"
@@ -158,7 +158,7 @@ exports[`Custom Heading Block <Save /> snapshot 016: レスポンシブフォン
 </DocumentFragment>
 `;
 
-exports[`Custom Heading Block <Save /> snapshot 017: レスポンシブフォントサイズ（mobileのみ） 1`] = `
+exports[`Custom Heading Block <Save /> snapshot > 017: レスポンシブフォントサイズ（mobileのみ） 1`] = `
 <DocumentFragment>
   <h2
     class="ystdb-custom-heading"
@@ -169,7 +169,7 @@ exports[`Custom Heading Block <Save /> snapshot 017: レスポンシブフォン
 </DocumentFragment>
 `;
 
-exports[`Custom Heading Block <Save /> snapshot 018: レスポンシブフォントサイズ（desktop + tablet） 1`] = `
+exports[`Custom Heading Block <Save /> snapshot > 018: レスポンシブフォントサイズ（desktop + tablet） 1`] = `
 <DocumentFragment>
   <h2
     class="ystdb-custom-heading"
@@ -180,7 +180,7 @@ exports[`Custom Heading Block <Save /> snapshot 018: レスポンシブフォン
 </DocumentFragment>
 `;
 
-exports[`Custom Heading Block <Save /> snapshot 019: レスポンシブフォントサイズ（desktop + mobile） 1`] = `
+exports[`Custom Heading Block <Save /> snapshot > 019: レスポンシブフォントサイズ（desktop + mobile） 1`] = `
 <DocumentFragment>
   <h2
     class="ystdb-custom-heading"
@@ -191,7 +191,7 @@ exports[`Custom Heading Block <Save /> snapshot 019: レスポンシブフォン
 </DocumentFragment>
 `;
 
-exports[`Custom Heading Block <Save /> snapshot 020: レスポンシブフォントサイズ（tablet + mobile） 1`] = `
+exports[`Custom Heading Block <Save /> snapshot > 020: レスポンシブフォントサイズ（tablet + mobile） 1`] = `
 <DocumentFragment>
   <h2
     class="ystdb-custom-heading"
@@ -202,7 +202,7 @@ exports[`Custom Heading Block <Save /> snapshot 020: レスポンシブフォン
 </DocumentFragment>
 `;
 
-exports[`Custom Heading Block <Save /> snapshot 021: 文字色追加(クラス) 1`] = `
+exports[`Custom Heading Block <Save /> snapshot > 021: 文字色追加(クラス) 1`] = `
 <DocumentFragment>
   <h2
     class="ystdb-custom-heading has-ys-blue-color has-text-color"
@@ -212,7 +212,7 @@ exports[`Custom Heading Block <Save /> snapshot 021: 文字色追加(クラス) 
 </DocumentFragment>
 `;
 
-exports[`Custom Heading Block <Save /> snapshot 022: 文字色追加(カスタム) 1`] = `
+exports[`Custom Heading Block <Save /> snapshot > 022: 文字色追加(カスタム) 1`] = `
 <DocumentFragment>
   <h2
     class="ystdb-custom-heading has-text-color"
@@ -223,7 +223,7 @@ exports[`Custom Heading Block <Save /> snapshot 022: 文字色追加(カスタ�
 </DocumentFragment>
 `;
 
-exports[`Custom Heading Block <Save /> snapshot 023: 文字太さ(400) 1`] = `
+exports[`Custom Heading Block <Save /> snapshot > 023: 文字太さ(400) 1`] = `
 <DocumentFragment>
   <h2
     class="ystdb-custom-heading"
@@ -234,7 +234,7 @@ exports[`Custom Heading Block <Save /> snapshot 023: 文字太さ(400) 1`] = `
 </DocumentFragment>
 `;
 
-exports[`Custom Heading Block <Save /> snapshot 024: 文字太さ(700) 1`] = `
+exports[`Custom Heading Block <Save /> snapshot > 024: 文字太さ(700) 1`] = `
 <DocumentFragment>
   <h2
     class="ystdb-custom-heading"
@@ -245,7 +245,7 @@ exports[`Custom Heading Block <Save /> snapshot 024: 文字太さ(700) 1`] = `
 </DocumentFragment>
 `;
 
-exports[`Custom Heading Block <Save /> snapshot 025: 文字スタイル(italic) 1`] = `
+exports[`Custom Heading Block <Save /> snapshot > 025: 文字スタイル(italic) 1`] = `
 <DocumentFragment>
   <h2
     class="ystdb-custom-heading"
@@ -256,7 +256,7 @@ exports[`Custom Heading Block <Save /> snapshot 025: 文字スタイル(italic) 
 </DocumentFragment>
 `;
 
-exports[`Custom Heading Block <Save /> snapshot 026: 文字スタイル(normal) 1`] = `
+exports[`Custom Heading Block <Save /> snapshot > 026: 文字スタイル(normal) 1`] = `
 <DocumentFragment>
   <h2
     class="ystdb-custom-heading"
@@ -267,7 +267,7 @@ exports[`Custom Heading Block <Save /> snapshot 026: 文字スタイル(normal) 
 </DocumentFragment>
 `;
 
-exports[`Custom Heading Block <Save /> snapshot 027: 文字間隔指定 1`] = `
+exports[`Custom Heading Block <Save /> snapshot > 027: 文字間隔指定 1`] = `
 <DocumentFragment>
   <h2
     class="ystdb-custom-heading"
@@ -278,7 +278,7 @@ exports[`Custom Heading Block <Save /> snapshot 027: 文字間隔指定 1`] = `
 </DocumentFragment>
 `;
 
-exports[`Custom Heading Block <Save /> snapshot 028: 行の高さ指定 1`] = `
+exports[`Custom Heading Block <Save /> snapshot > 028: 行の高さ指定 1`] = `
 <DocumentFragment>
   <h2
     class="ystdb-custom-heading"
@@ -289,7 +289,7 @@ exports[`Custom Heading Block <Save /> snapshot 028: 行の高さ指定 1`] = `
 </DocumentFragment>
 `;
 
-exports[`Custom Heading Block <Save /> snapshot 029: 行の高さ指定(0指定) 1`] = `
+exports[`Custom Heading Block <Save /> snapshot > 029: 行の高さ指定(0指定) 1`] = `
 <DocumentFragment>
   <h2
     class="ystdb-custom-heading"
@@ -300,7 +300,7 @@ exports[`Custom Heading Block <Save /> snapshot 029: 行の高さ指定(0指定)
 </DocumentFragment>
 `;
 
-exports[`Custom Heading Block <Save /> snapshot 030: フォントファミリー指定 1`] = `
+exports[`Custom Heading Block <Save /> snapshot > 030: フォントファミリー指定 1`] = `
 <DocumentFragment>
   <h2
     class="ystdb-custom-heading"
@@ -311,7 +311,7 @@ exports[`Custom Heading Block <Save /> snapshot 030: フォントファミリー
 </DocumentFragment>
 `;
 
-exports[`Custom Heading Block <Save /> snapshot 031: 外側余白と内側余白指定 1`] = `
+exports[`Custom Heading Block <Save /> snapshot > 031: 外側余白と内側余白指定 1`] = `
 <DocumentFragment>
   <h2
     class="ystdb-custom-heading"
@@ -322,7 +322,7 @@ exports[`Custom Heading Block <Save /> snapshot 031: 外側余白と内側余白
 </DocumentFragment>
 `;
 
-exports[`Custom Heading Block <Save /> snapshot 032: サブテキストあり 1`] = `
+exports[`Custom Heading Block <Save /> snapshot > 032: サブテキストあり 1`] = `
 <DocumentFragment>
   <hgroup
     class="ystdb-custom-heading-group"
@@ -341,7 +341,7 @@ exports[`Custom Heading Block <Save /> snapshot 032: サブテキストあり 1`
 </DocumentFragment>
 `;
 
-exports[`Custom Heading Block <Save /> snapshot 033: サブテキスト設定を無効にした場合は見出し単体を維持する 1`] = `
+exports[`Custom Heading Block <Save /> snapshot > 033: サブテキスト設定を無効にした場合は見出し単体を維持する 1`] = `
 <DocumentFragment>
   <h3
     class="ystdb-custom-heading"
@@ -351,7 +351,7 @@ exports[`Custom Heading Block <Save /> snapshot 033: サブテキスト設定を
 </DocumentFragment>
 `;
 
-exports[`Custom Heading Block <Save /> snapshot 034: サブテキストありでもBlock Supportsを見出しへ適用する 1`] = `
+exports[`Custom Heading Block <Save /> snapshot > 034: サブテキストありでもBlock Supportsを見出しへ適用する 1`] = `
 <DocumentFragment>
   <hgroup
     class="ystdb-custom-heading-group"
@@ -371,7 +371,7 @@ exports[`Custom Heading Block <Save /> snapshot 034: サブテキストありで
 </DocumentFragment>
 `;
 
-exports[`Custom Heading Block <Save /> snapshot 035: リンク色を見出しへ適用する 1`] = `
+exports[`Custom Heading Block <Save /> snapshot > 035: リンク色を見出しへ適用する 1`] = `
 <DocumentFragment>
   <h2
     class="ystdb-custom-heading has-link-color"
@@ -382,7 +382,7 @@ exports[`Custom Heading Block <Save /> snapshot 035: リンク色を見出しへ
 </DocumentFragment>
 `;
 
-exports[`Custom Heading Block <Save /> snapshot 036: メインテキストへ枠線と角丸を適用する 1`] = `
+exports[`Custom Heading Block <Save /> snapshot > 036: メインテキストへ枠線と角丸を適用する 1`] = `
 <DocumentFragment>
   <h2
     class="ystdb-custom-heading has-border-color"
@@ -393,7 +393,7 @@ exports[`Custom Heading Block <Save /> snapshot 036: メインテキストへ枠
 </DocumentFragment>
 `;
 
-exports[`Custom Heading Block <Save /> snapshot 037: サブテキストと見出しグループへ独自スタイルを適用する 1`] = `
+exports[`Custom Heading Block <Save /> snapshot > 037: サブテキストと見出しグループへ独自スタイルを適用する 1`] = `
 <DocumentFragment>
   <hgroup
     class="ystdb-custom-heading-group has-text-align-center has-background"
@@ -414,7 +414,7 @@ exports[`Custom Heading Block <Save /> snapshot 037: サブテキストと見出
 </DocumentFragment>
 `;
 
-exports[`Custom Heading Block <Save /> snapshot 038: 見出しグループを横並びにしてブロック間隔を適用する 1`] = `
+exports[`Custom Heading Block <Save /> snapshot > 038: 見出しグループを横並びにしてブロック間隔を適用する 1`] = `
 <DocumentFragment>
   <hgroup
     class="ystdb-custom-heading-group is-horizontal"
@@ -434,7 +434,7 @@ exports[`Custom Heading Block <Save /> snapshot 038: 見出しグループを横
 </DocumentFragment>
 `;
 
-exports[`Custom Heading Block <Save /> snapshot 039: 見出しグループへ配置設定を適用する 1`] = `
+exports[`Custom Heading Block <Save /> snapshot > 039: 見出しグループへ配置設定を適用する 1`] = `
 <DocumentFragment>
   <hgroup
     class="ystdb-custom-heading-group"
@@ -454,7 +454,7 @@ exports[`Custom Heading Block <Save /> snapshot 039: 見出しグループへ配
 </DocumentFragment>
 `;
 
-exports[`Custom Heading Block <Save /> snapshot 040: サブテキストと見出しグループへレスポンシブ設定を適用する 1`] = `
+exports[`Custom Heading Block <Save /> snapshot > 040: サブテキストと見出しグループへレスポンシブ設定を適用する 1`] = `
 <DocumentFragment>
   <hgroup
     class="ystdb-custom-heading-group"

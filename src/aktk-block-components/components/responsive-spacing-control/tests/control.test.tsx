@@ -1,3 +1,4 @@
+import { describe, it, expect, vi } from 'vitest';
 import React from 'react';
 import { render, screen } from '@testing-library/react';
 
@@ -11,7 +12,7 @@ describe( 'ResponsiveSpacingControl', () => {
 				value={ {
 					desktop: { top: '1rem' },
 				} }
-				onChange={ jest.fn() }
+				onChange={ vi.fn() }
 				allowedSides={ [ 'top', 'bottom' ] }
 			/>
 		);

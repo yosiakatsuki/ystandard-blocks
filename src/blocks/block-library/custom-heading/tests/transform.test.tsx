@@ -1,4 +1,5 @@
-jest.mock( '@wordpress/blocks', () => ( {
+import { describe, it, expect, vi } from 'vitest';
+vi.mock( '@wordpress/blocks', () => ( {
 	createBlock: ( name: string, attributes: Record< string, unknown > ) => ( {
 		name,
 		attributes,

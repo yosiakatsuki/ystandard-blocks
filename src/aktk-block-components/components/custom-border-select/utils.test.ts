@@ -1,6 +1,6 @@
 import { isSplit } from './utils';
 import type { FlatBorder, SplitBorders } from './types';
-import { describe, it, expect } from '@jest/globals';
+import { describe, it, expect } from 'vitest';
 
 describe( 'isSplit関数', () => {
 	it( 'SplitBordersオブジェクトの場合、trueを返すべき', () => {

@@ -1,3 +1,4 @@
+import { describe, it, expect } from 'vitest';
 /**
  * fixture-based block tests
  *
@@ -65,7 +66,6 @@ describe( 'full post content fixture', () => {
 	}
 
 	blockBasenames.forEach( ( basename ) => {
-		// eslint-disable-next-line jest/valid-title
 		it( basename, () => {
 			const { filename: htmlFixtureFileName, file: htmlFixtureContent } =
 				getBlockFixtureHTML( basename );
@@ -175,10 +175,7 @@ describe( 'full post content fixture', () => {
 				serializedExpected = serializedHTMLFixtureContent;
 			} else if ( process.env.GENERATE_MISSING_FIXTURES ) {
 				serializedExpected = serializedActual;
-				writeBlockFixtureSerializedHTML(
-					basename,
-					serializedExpected
-				);
+				writeBlockFixtureSerializedHTML( basename, serializedExpected );
 			} else {
 				throw new Error(
 					`Missing fixture file: ${ serializedHTMLFileName }`

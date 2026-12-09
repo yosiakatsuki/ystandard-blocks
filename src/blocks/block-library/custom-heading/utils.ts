@@ -285,8 +285,7 @@ export function getCustomHeadingResponsiveElementStyle<
 	Element extends keyof ResponsiveElementStyleMap,
 >( attributes: Attributes, element: Element ) {
 	return attributes.style?.ystdb?.customHeading?.responsive?.[ element ] as
-		| ResponsiveElementStyleMap[ Element ]
-		| undefined;
+		ResponsiveElementStyleMap[ Element ] | undefined;
 }
 
 /**

@@ -1,3 +1,4 @@
+import { describe, it, expect } from 'vitest';
 import metadata from '../block.json';
 
 describe( 'Custom Heading Block Supports', () => {

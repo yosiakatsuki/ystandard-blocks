@@ -46,7 +46,7 @@ export function SubTextFontSize( props ) {
 											min: 0,
 											max: 200,
 											default: undefined,
-									  } ),
+										} ),
 							subTextSizeTablet:
 								! subTextSizeTablet && subTextSize.size
 									? subTextSize.size
@@ -54,7 +54,7 @@ export function SubTextFontSize( props ) {
 											min: 0,
 											max: 200,
 											default: undefined,
-									  } ),
+										} ),
 							subTextSizeMobile:
 								! subTextSizeMobile && subTextSize.size
 									? subTextSize.size
@@ -62,7 +62,7 @@ export function SubTextFontSize( props ) {
 											min: 0,
 											max: 200,
 											default: undefined,
-									  } ),
+										} ),
 						} );
 					}
 					setAttributes( { useSubTextSizeResponsive: value } );
