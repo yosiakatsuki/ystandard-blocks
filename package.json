@@ -46,7 +46,7 @@
 		"test:integration": "wp-scripts test-unit-js --config tests/integration/vitest.config.mjs",
 		"test:unit-js": "wp-scripts test-unit-js --config tests/unit/vitest.config.mjs",
 		"test:unit-php": "run-s build test:unit-php:run",
-		"test:unit-php:run": "wp-playground-cli php --auto-mount --wp=7.1 --php=8.3 -- /wordpress/wp-content/plugins/ystandard-blocks/vendor/bin/phpunit -c /wordpress/wp-content/plugins/ystandard-blocks/phpunit.xml.dist",
+		"test:unit-php:run": "wp-playground-cli php --auto-mount --wp=7.2 --php=8.3 -- /wordpress/wp-content/plugins/ystandard-blocks/vendor/bin/phpunit -c /wordpress/wp-content/plugins/ystandard-blocks/phpunit.xml.dist",
 		"wpenv:test:unit-php": "run-s build wpenv:test:unit-php:run",
 		"wpenv:test:unit-php:run": "wp-env start && wp-env run cli --env-cwd=wp-content/plugins/ystandard-blocks -- vendor/bin/phpunit -c phpunit.xml.dist",
 		"test": "npm run test:unit-js && npm run test:unit-php",
