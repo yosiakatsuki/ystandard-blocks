@@ -33,7 +33,6 @@
 		"watch:js": "run-p watch:js:*",
 		"watch": "NODE_ENV=development && npm run clean:cache && run-p watch:css watch:shared-css watch:block watch:js",
 		"i18n:pot": "wp i18n make-pot --domain=\"ystandard-blocks\" --exclude=\"library\" ./ languages/ystandard-blocks.pot",
-		"i18n:po2json:blocks": "po2json languages/ystandard-blocks-ja.po languages/ystandard-blocks-ja-ystandard-blocks-editor.json -f jed -p",
 		"clean:temp": "rimraf temp",
 		"clean:upload": "rimraf upload & rimraf ystandard-blocks",
 		"clean:css": "rimraf css",
@@ -64,8 +63,7 @@
 		"update:wp-scripts-packages": "wp-scripts packages-update",
 		"update": "run-p update:*",
 		"cli": "wp-env run cli",
-		"wp": "wp-env run cli wp",
-		"prepare": "husky"
+		"wp": "wp-env run cli wp"
 	},
 	"repository": {
 		"type": "git",
@@ -78,7 +76,6 @@
 	},
 	"homepage": "https://github.com/yosiakatsuki/ystandard-blocks#readme",
 	"devDependencies": {
-		"@babel/core": "^7.29.6",
 		"@testing-library/dom": "^10.4.2",
 		"@testing-library/jest-dom": "^8.0.0",
 		"@testing-library/react": "^16.3.0",
@@ -100,11 +97,9 @@
 		"css-declaration-sorter": "^7.2.0",
 		"cssnano": "^10.0.2",
 		"feather-icons": "^4.29.2",
-		"husky": "^9.1.7",
 		"jsdom": "^31.0.1",
 		"lodash": "^4.18.1",
 		"npm-run-all2": "^9.1.0",
-		"po2json": "^1.0.0-beta-3",
 		"postcss": "^8.5.23",
 		"postcss-cli": "^12.0.0",
 		"prettier": "npm:wp-prettier@^3.0.3",

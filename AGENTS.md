@@ -36,7 +36,6 @@ PHPユニットテストはWordPress Playground CLIを標準経路として実�
 ### 翻訳
 
 - `npm run i18n:pot` — `languages/ystandard-blocks.pot` を生成
-- `npm run i18n:po2json:blocks` — エディタ用 JSON 生成
 
 ## コーディング規約
 

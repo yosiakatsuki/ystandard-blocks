@@ -25,9 +25,6 @@ updates:
       # 16系で使用中のアイコン（pocket、amazon）が削除されたため据え置く.
       - dependency-name: simple-icons
         update-types: [ 'version-update:semver-major' ]
-      # @wordpress/babel-preset-default が Babel 7 前提のため据え置く.
-      - dependency-name: '@babel/core'
-        update-types: [ 'version-update:semver-major' ]
 
   - package-ecosystem: composer
     directory: /
