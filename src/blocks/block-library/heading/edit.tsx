@@ -13,7 +13,6 @@ import {
 	withColors,
 	withFontSizes,
 } from '@wordpress/block-editor';
-import { createBlock, getDefaultBlockName } from '@wordpress/blocks';
 /**
  * Aktk Dependencies
  */
@@ -53,7 +52,6 @@ function Edit( props ) {
 		onReplace,
 		style,
 		isSelected,
-		clientId,
 	} = props;
 
 	const {
@@ -251,27 +249,6 @@ function Edit( props ) {
 						value={ content || '' }
 						onChange={ handleOnChange }
 						onMerge={ mergeBlocks }
-						onSplit={ ( value, isOriginal ) => {
-							let block;
-
-							if ( isOriginal || value ) {
-								block = createBlock( 'core/heading', {
-									...attributes,
-									content: value,
-								} );
-							} else {
-								block = createBlock(
-									getDefaultBlockName() ?? 'core/heading'
-								);
-							}
-
-							if ( isOriginal ) {
-								// @ts-ignore
-								block.clientId = clientId;
-							}
-
-							return block;
-						} }
 						onReplace={ onReplace }
 						onRemove={ () => onReplace( [] ) }
 						placeholder={ __(
