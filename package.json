@@ -1,6 +1,6 @@
 {
 	"name": "ystandard-blocks",
-	"version": "0.0.1",
+	"version": "3.27.0",
 	"description": "yStandard用ブロック追加プラグイン",
 	"scripts": {
 		"wp-env": "wp-env",
@@ -20,7 +20,7 @@
 		"build:icons": "node src/icons/create-svg-icon-list.js",
 		"build:admin": "wp-scripts build --config webpack.admin-menu.config.js && cp -f ./src/js/admin-menu/inline-style/schema.json ./assets/admin-menu/inline-style",
 		"build:app": "wp-scripts build --config webpack.app.config.js",
-		"build": "run-s build:css build:block build:shared-css build:icons build:admin build:app",
+		"build": "cross-env NODE_ENV=production run-s build:css build:block build:shared-css build:icons build:admin build:app",
 		"watch:css:postcss": "postcss temp/css/**/*.css --base temp/css --dir css --verbose -w",
 		"watch:css:sass": "sass src/sass:temp/css src/js:temp/css --no-source-map --no-stop-on-error -w",
 		"watch:css": "run-p watch:css:*",
@@ -33,7 +33,6 @@
 		"watch:js": "run-p watch:js:*",
 		"watch": "NODE_ENV=development && npm run clean:cache && run-p watch:css watch:shared-css watch:block watch:js",
 		"i18n:pot": "wp i18n make-pot --domain=\"ystandard-blocks\" --exclude=\"library\" ./ languages/ystandard-blocks.pot",
-		"i18n:po2json:blocks": "po2json languages/ystandard-blocks-ja.po languages/ystandard-blocks-ja-ystandard-blocks-editor.json -f jed -p",
 		"clean:temp": "rimraf temp",
 		"clean:upload": "rimraf upload & rimraf ystandard-blocks",
 		"clean:css": "rimraf css",
@@ -44,10 +43,10 @@
 		"fixtures:clean": "rimraf \"tests/integration/fixtures/blocks/*/*.json\" \"tests/integration/fixtures/blocks/*/*.parsed.json\" \"tests/integration/fixtures/blocks/*/*.serialized.html\"",
 		"fixtures:generate": "cross-env GENERATE_MISSING_FIXTURES=y npm run test:integration",
 		"fixtures:regenerate": "npm run fixtures:clean && npm run fixtures:generate",
-		"test:integration": "wp-scripts test-unit-js --config tests/integration/integration.config.js",
-		"test:unit-js": "wp-scripts test-unit-js --config tests/unit/jest.config.js",
+		"test:integration": "wp-scripts test-unit-js --config tests/integration/vitest.config.mjs",
+		"test:unit-js": "wp-scripts test-unit-js --config tests/unit/vitest.config.mjs",
 		"test:unit-php": "run-s build test:unit-php:run",
-		"test:unit-php:run": "wp-playground-cli php --auto-mount --wp=7.1 --php=8.3 -- /wordpress/wp-content/plugins/ystandard-blocks/vendor/bin/phpunit -c /wordpress/wp-content/plugins/ystandard-blocks/phpunit.xml.dist",
+		"test:unit-php:run": "wp-playground-cli php --auto-mount --wp=7.2 --php=8.3 -- /wordpress/wp-content/plugins/ystandard-blocks/vendor/bin/phpunit -c /wordpress/wp-content/plugins/ystandard-blocks/phpunit.xml.dist",
 		"wpenv:test:unit-php": "run-s build wpenv:test:unit-php:run",
 		"wpenv:test:unit-php:run": "wp-env start && wp-env run cli --env-cwd=wp-content/plugins/ystandard-blocks -- vendor/bin/phpunit -c phpunit.xml.dist",
 		"test": "npm run test:unit-js && npm run test:unit-php",
@@ -64,8 +63,7 @@
 		"update:wp-scripts-packages": "wp-scripts packages-update",
 		"update": "run-p update:*",
 		"cli": "wp-env run cli",
-		"wp": "wp-env run cli wp",
-		"prepare": "husky install"
+		"wp": "wp-env run cli wp"
 	},
 	"repository": {
 		"type": "git",
@@ -78,46 +76,52 @@
 	},
 	"homepage": "https://github.com/yosiakatsuki/ystandard-blocks#readme",
 	"devDependencies": {
-		"@babel/core": "^7.29.6",
-		"@testing-library/jest-dom": "^6.6.3",
+		"@testing-library/dom": "^10.4.2",
+		"@testing-library/jest-dom": "^8.0.0",
 		"@testing-library/react": "^16.3.0",
-		"@types/jest": "^29.5.14",
 		"@types/lodash": "^4.17.16",
-		"@types/wordpress__block-editor": "^11.5.16",
-		"@types/wordpress__blocks": "^12.5.17",
-		"@wordpress/block-editor": "^14.21.0",
-		"@wordpress/block-serialization-default-parser": "^5.45.0",
-		"@wordpress/blocks": "^14.15.0",
-		"@wordpress/browserslist-config": "^6.22.0",
-		"@wordpress/env": "^11.2.0",
-		"@wordpress/jest-preset-default": "^14.1.0",
-		"@wordpress/prettier-config": "^4.22.0",
+		"@vitejs/plugin-react-swc": "^4.3.3",
+		"@wordpress/block-editor": "^20.2.0",
+		"@wordpress/block-serialization-default-parser": "^6.3.0",
+		"@wordpress/blocks": "^17.3.0",
+		"@wordpress/browserslist-config": "^7.3.0",
+		"@wordpress/env": "^12.3.0",
+		"@wordpress/icons": "^21.1.0",
+		"@wordpress/prettier-config": "^5.3.0",
 		"@wordpress/scripts": "^37.3.0",
-		"@wp-playground/cli": "3.1.48",
+		"@wp-playground/cli": "3.1.68",
 		"autoprefixer": "^10.4.21",
-		"babel-plugin-inline-json-import": "^0.3.2",
 		"classnames": "^2.5.1",
 		"clsx": "^2.1.1",
-		"cross-env": "^7.0.3",
+		"cross-env": "^10.1.0",
 		"css-declaration-sorter": "^7.2.0",
-		"cssnano": "^7.0.6",
+		"cssnano": "^10.0.2",
 		"feather-icons": "^4.29.2",
-		"husky": "^9.1.7",
+		"jsdom": "^31.0.1",
 		"lodash": "^4.18.1",
-		"npm-run-all": "^4.1.5",
-		"po2json": "^1.0.0-beta-3",
+		"npm-run-all2": "^9.1.0",
 		"postcss": "^8.5.23",
-		"postcss-cli": "^11.0.1",
+		"postcss-cli": "^12.0.0",
 		"prettier": "npm:wp-prettier@^3.0.3",
 		"react-feather": "^2.0.10",
 		"react-icons": "^5.5.0",
 		"react-toastify": "^11.0.5",
 		"rimraf": "^6.0.1",
 		"sass": "^1.86.3",
-		"simple-icons": "^14.12.2",
-		"tailwindcss": "^3.4.19"
+		"simple-icons": "^14.15.0",
+		"tailwindcss": "^3.4.19",
+		"vite": "^8.4.2",
+		"vitest": "^5.1.2"
 	},
 	"browserslist": [
 		"extends @wordpress/browserslist-config"
-	]
+	],
+	"overrides": {
+		"@php-wasm/node": {
+			"ws": "^8.23.1"
+		},
+		"@php-wasm/xdebug-bridge": {
+			"ws": "^8.23.1"
+		}
+	}
 }

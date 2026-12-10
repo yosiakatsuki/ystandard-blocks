@@ -1,3 +1,4 @@
+import { describe, it, expect } from 'vitest';
 import { hex2rgb } from '../index';
 
 describe( 'hex2rgb', () => {

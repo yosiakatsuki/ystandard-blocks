@@ -1,3 +1,4 @@
+import { describe, test, expect } from 'vitest';
 import { getCSS } from '../util';
 
 describe( 'inline style css', () => {

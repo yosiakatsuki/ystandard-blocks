@@ -1,3 +1,4 @@
+import { describe, test, expect } from 'vitest';
 import { isResponsive, parseResponsiveValues } from '../responsive.js';
 
 /**

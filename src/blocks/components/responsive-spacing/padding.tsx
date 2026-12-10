@@ -30,12 +30,7 @@ export interface ResponsivePaddingSelectProps {
 	onResponsiveChange: ( size?: ResponsiveSpacing ) => void;
 	isResponsive?: boolean;
 	sides?: (
-		| 'top'
-		| 'right'
-		| 'bottom'
-		| 'left'
-		| 'horizontal'
-		| 'vertical'
+		'top' | 'right' | 'bottom' | 'left' | 'horizontal' | 'vertical'
 	)[];
 	splitOnAxis?: boolean;
 }

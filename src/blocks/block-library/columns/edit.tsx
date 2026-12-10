@@ -20,20 +20,17 @@ import {
 	getResponsiveMarginStyle,
 } from '@aktk/blocks/deprecated/components/responsive-spacing';
 import BlockVariationPicker from '@aktk/block-components/components/block-variation-picker';
+import { getBlockEditorConfig } from '@aktk/blocks/utils';
 /**
  * Block.
  */
 import { default as BlockControls } from './block-controls';
 import { default as InspectorControls } from './inspector-controls';
 import { getColumnGapCustomProperty } from './functions/gap';
+import { TEMPLATE } from './config';
 import './style-editor.scss';
 
 const ALLOWED_BLOCKS = [ 'ystdb/column' ];
-const TEMPLATE = [
-	[ 'ystdb/column', {} ],
-	[ 'ystdb/column', {} ],
-	[ 'ystdb/column', {} ],
-];
 
 // @ts-ignore
 function ColumnsEditContainer( props ) {
@@ -71,10 +68,17 @@ function ColumnsEditContainer( props ) {
 		},
 	};
 
+	// WordPress 7.2以降は、ブロックタイプに登録したテンプレートが使われる.
+	// 7.2未満はブロックタイプ側のテンプレートを読まないため、従来どおり直接渡す.
+	// 動作要件が7.2以上になったら、直接渡す処理と supportsBlockTypeTemplate の設定は削除できる.
+	const supportsBlockTypeTemplate = !! getBlockEditorConfig(
+		'supportsBlockTypeTemplate',
+		false
+	);
 	const innerBlocksProps = useInnerBlocksProps( columnsProps, {
 		allowedBlocks: ALLOWED_BLOCKS,
 		// @ts-ignore
-		template: TEMPLATE,
+		...( supportsBlockTypeTemplate ? {} : { template: TEMPLATE } ),
 		templateLock: false,
 		orientation: 'horizontal',
 	} );

@@ -1,3 +1,4 @@
+import { describe, test, expect } from 'vitest';
 // @ts-nocheck
 import { getResponsiveWidthStyle, getResponsiveHeightStyle } from '../util';
 

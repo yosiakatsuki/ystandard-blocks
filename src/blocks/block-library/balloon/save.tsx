@@ -132,7 +132,7 @@ function Balloon( attributes ) {
 			customBackgroundColor
 		),
 		borderColor: customBalloonBorderColor,
-		borderWidth: isOutline ? balloonBorderWidth ?? '1px' : undefined,
+		borderWidth: isOutline ? ( balloonBorderWidth ?? '1px' ) : undefined,
 	};
 
 	const backgroundColorClass = getColorClassName(

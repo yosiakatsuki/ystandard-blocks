@@ -80,7 +80,7 @@ class Polyfill {
 		}
 		$pattern = '/' . implode( '|', $ua ) . '/i';
 
-		return preg_match( $pattern, $_SERVER['HTTP_USER_AGENT'] );
+		return preg_match( $pattern, sanitize_text_field( wp_unslash( $_SERVER['HTTP_USER_AGENT'] ) ) );
 	}
 }
 

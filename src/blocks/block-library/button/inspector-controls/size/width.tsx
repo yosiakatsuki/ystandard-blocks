@@ -63,7 +63,7 @@ export function Width( props ) {
 				desktop: width,
 				tablet: undefined,
 				mobile: undefined,
-		  };
+			};
 
 	const AdditionalContent = ( isResponsiveTab: boolean ) => {
 		if ( isResponsiveTab ) {

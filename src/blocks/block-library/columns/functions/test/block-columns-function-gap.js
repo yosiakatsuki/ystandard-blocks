@@ -1,3 +1,4 @@
+import { describe, test, expect } from 'vitest';
 import { getColumnGapCustomProperty } from '../gap';
 
 describe( 'getColumnGapCustomProperty', () => {

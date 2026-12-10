@@ -49,7 +49,7 @@ class Version {
 		<div class="notice notice-error is-dismissible">
 			<p>PHPバージョンが古いためyStandard Blocksが機能しません。</p>
 			<p>yStandard BlocksはPHP 7.3以上での利用を推奨しています。</p>
-			<p>お使いのサーバーのPHPバージョンをご確認ください。（このサイトで有効になっているPHPバージョン：<?php echo phpversion(); ?>）</p>
+			<p>お使いのサーバーのPHPバージョンをご確認ください。（このサイトで有効になっているPHPバージョン：<?php echo esc_html( phpversion() ); ?>）</p>
 		</div>
 		<?php
 	}

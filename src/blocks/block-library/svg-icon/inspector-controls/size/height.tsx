@@ -42,7 +42,7 @@ export function Height( props ) {
 				desktop: height,
 				tablet: undefined,
 				mobile: undefined,
-		  };
+			};
 
 	return (
 		<>

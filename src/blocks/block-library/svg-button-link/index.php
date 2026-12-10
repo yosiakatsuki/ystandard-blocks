@@ -150,7 +150,8 @@ class SVG_Button_Link_Block {
 				'<span class="%s"><span class="%s">%s</span></span>',
 				esc_attr( implode( ' ', $icon_wrap_class_left ) ),
 				esc_attr( implode( ' ', $icon_class ) ),
-				$attributes['iconLeftSVG']
+				// アイコンのSVGはブロックの属性に保存されているため、アイコンに必要なタグと属性だけを許可して出力する.
+				wp_kses( $attributes['iconLeftSVG'], Kses::get_svg_allowed_html() )
 			);
 		}
 		if ( $attributes['iconRightSVG'] ) {
@@ -171,7 +172,8 @@ class SVG_Button_Link_Block {
 				'<span class="%s"><span class="%s">%s</span></span>',
 				esc_attr( implode( ' ', $icon_class_right ) ),
 				esc_attr( implode( ' ', $icon_class ) ),
-				$attributes['iconRightSVG']
+				// アイコンのSVGはブロックの属性に保存されているため、アイコンに必要なタグと属性だけを許可して出力する.
+				wp_kses( $attributes['iconRightSVG'], Kses::get_svg_allowed_html() )
 			);
 		}
 

@@ -1,11 +1,13 @@
+import { describe, it, expect, vi } from 'vitest';
 import React from 'react';
 import { fireEvent, render, screen } from '@testing-library/react';
 
 import { ResponsiveLayoutControl } from '../index';
 
-jest.mock( '@wordpress/components', () => {
-	const actual = jest.requireActual( '@wordpress/components' );
-	const mockReact = jest.requireActual( 'react' );
+vi.mock( '@wordpress/components', async () => {
+	const actual = await vi.importActual< object >( '@wordpress/components' );
+	const mockReact =
+		await vi.importActual< typeof import( 'react' ) >( 'react' );
 
 	return {
 		...actual,
@@ -74,7 +76,7 @@ describe( 'ResponsiveLayoutControl', () => {
 				defaultValues={ defaultValues }
 				label="配置"
 				value={ undefined }
-				onChange={ jest.fn() }
+				onChange={ vi.fn() }
 			/>
 		);
 
@@ -95,7 +97,7 @@ describe( 'ResponsiveLayoutControl', () => {
 				defaultValues={ defaultValues }
 				label="配置"
 				value={ undefined }
-				onChange={ jest.fn() }
+				onChange={ vi.fn() }
 			/>
 		);
 
@@ -118,7 +120,7 @@ describe( 'ResponsiveLayoutControl', () => {
 				value={ {
 					desktop: { orientation: 'horizontal' },
 				} }
-				onChange={ jest.fn() }
+				onChange={ vi.fn() }
 			/>
 		);
 
@@ -135,7 +137,7 @@ describe( 'ResponsiveLayoutControl', () => {
 	} );
 
 	it( '選択中の端末だけを更新する', () => {
-		const onChange = jest.fn();
+		const onChange = vi.fn();
 		render(
 			<ResponsiveLayoutControl
 				defaultValues={ defaultValues }

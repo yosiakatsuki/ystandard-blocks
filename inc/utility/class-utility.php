@@ -294,7 +294,42 @@ class Utility {
 			return false;
 		}
 
-		return wp_verify_nonce( $_POST[ $name ], $action );
+		return wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST[ $name ] ) ), $action );
+	}
+
+	/**
+	 * 設定画面から受け取った値をサニタイズする
+	 *
+	 * 配列の中も順にたどり、キーと文字列の値からタグを取り除く.
+	 * 値はCSSとしても出力されるため、改行や記号はそのまま残す.
+	 *
+	 * @param mixed $value Value.
+	 *
+	 * @return mixed
+	 */
+	public static function sanitize_option_value( $value ) {
+		// 入れ子の設定は、キーと値の両方をたどってサニタイズする.
+		if ( is_array( $value ) ) {
+			$sanitized = [];
+			foreach ( $value as $key => $item ) {
+				// 数値のキー（リストの順番）はそのまま使い、文字列のキーはCSSのプロパティ名にもなるためタグを取り除く.
+				$sanitized_key               = is_string( $key ) ? wp_strip_all_tags( $key ) : $key;
+				$sanitized[ $sanitized_key ] = self::sanitize_option_value( $item );
+			}
+
+			return $sanitized;
+		}
+		// 文字列はタグを取り除く.
+		if ( is_string( $value ) ) {
+			return wp_strip_all_tags( $value );
+		}
+		// 数値・真偽値・null は、そのまま保存してよい値なので変更しない.
+		if ( is_int( $value ) || is_float( $value ) || is_bool( $value ) || is_null( $value ) ) {
+			return $value;
+		}
+
+		// 想定外の型（オブジェクトなど）は保存しない.
+		return null;
 	}
 
 	/**
@@ -360,6 +395,6 @@ class Utility {
 		}
 		$pattern = '/' . implode( '|', $ua ) . '/i';
 
-		return preg_match( $pattern, $_SERVER['HTTP_USER_AGENT'] );
+		return preg_match( $pattern, sanitize_text_field( wp_unslash( $_SERVER['HTTP_USER_AGENT'] ) ) );
 	}
 }

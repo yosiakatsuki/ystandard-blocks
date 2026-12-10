@@ -1,3 +1,4 @@
+import { describe, it, expect, vi } from 'vitest';
 import React from 'react';
 import { render, screen } from '@testing-library/react';
 
@@ -5,7 +6,7 @@ import { ResponsiveGroupPanel } from '../inspector-controls/styles/responsive-gr
 import { ResponsiveMainPanel } from '../inspector-controls/styles/responsive-main';
 import { ResponsiveSubPanel } from '../inspector-controls/styles/responsive-sub';
 
-jest.mock( '@aktk/block-components/wp-controls/tools-panel', () => ( {
+vi.mock( '@aktk/block-components/wp-controls/tools-panel', () => ( {
 	ToolsPanel: ( {
 		children,
 		label,
@@ -31,14 +32,14 @@ jest.mock( '@aktk/block-components/wp-controls/tools-panel', () => ( {
 	),
 } ) );
 
-jest.mock(
+vi.mock(
 	'@aktk/block-components/components/responsive-font-size-control',
 	() => ( {
 		ResponsiveFontSizeControl: () => <div />,
 	} )
 );
 
-jest.mock(
+vi.mock(
 	'@aktk/block-components/components/responsive-spacing-control',
 	() => ( {
 		hasResponsiveSpacingSizeValue: () => false,
@@ -48,7 +49,7 @@ jest.mock(
 	} )
 );
 
-jest.mock(
+vi.mock(
 	'@aktk/block-components/components/responsive-layout-control',
 	() => ( {
 		hasResponsiveLayoutValue: () => false,
@@ -56,7 +57,7 @@ jest.mock(
 	} )
 );
 
-jest.mock(
+vi.mock(
 	'@aktk/block-components/components/responsive-text-align-control',
 	() => ( {
 		hasResponsiveTextAlignValue: () => false,
@@ -64,7 +65,7 @@ jest.mock(
 	} )
 );
 
-jest.mock( '@aktk/block-components/components/ystandard-icon', () => ( {
+vi.mock( '@aktk/block-components/components/ystandard-icon', () => ( {
 	PanelIcon: () => <span />,
 } ) );
 
@@ -84,7 +85,7 @@ describe( 'カスタム見出しのレスポンシブパネル', () => {
 		render(
 			<ResponsiveMainPanel
 				attributes={ { content: '', level: 2 } }
-				setAttributes={ jest.fn() }
+				setAttributes={ vi.fn() }
 			/>
 		);
 
@@ -106,7 +107,7 @@ describe( 'カスタム見出しのレスポンシブパネル', () => {
 		render(
 			<ResponsiveMainPanel
 				attributes={ { content: '', level: 2, hasSubText: true } }
-				setAttributes={ jest.fn() }
+				setAttributes={ vi.fn() }
 			/>
 		);
 
@@ -122,11 +123,11 @@ describe( 'カスタム見出しのレスポンシブパネル', () => {
 			<>
 				<ResponsiveSubPanel
 					attributes={ { content: '', level: 2 } }
-					setAttributes={ jest.fn() }
+					setAttributes={ vi.fn() }
 				/>
 				<ResponsiveGroupPanel
 					attributes={ { content: '', level: 2 } }
-					setAttributes={ jest.fn() }
+					setAttributes={ vi.fn() }
 				/>
 			</>
 		);
@@ -141,7 +142,7 @@ describe( 'カスタム見出しのレスポンシブパネル', () => {
 						level: 2,
 						hasSubText: true,
 					} }
-					setAttributes={ jest.fn() }
+					setAttributes={ vi.fn() }
 				/>
 				<ResponsiveGroupPanel
 					attributes={ {
@@ -149,7 +150,7 @@ describe( 'カスタム見出しのレスポンシブパネル', () => {
 						level: 2,
 						hasSubText: true,
 					} }
-					setAttributes={ jest.fn() }
+					setAttributes={ vi.fn() }
 				/>
 			</>
 		);

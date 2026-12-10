@@ -1,3 +1,4 @@
+import { describe, it, expect, beforeEach, vi } from 'vitest';
 import { getComputedFluidTypographyValue } from '@wordpress/block-editor';
 
 import {
@@ -6,8 +7,9 @@ import {
 	updateResponsiveFontSize,
 } from '../utils';
 
-const mockedGetComputedFluidTypographyValue =
-	getComputedFluidTypographyValue as jest.Mock;
+const mockedGetComputedFluidTypographyValue = vi.mocked(
+	getComputedFluidTypographyValue
+);
 
 describe( 'fontSizeValueToCssValue', () => {
 	beforeEach( () => {

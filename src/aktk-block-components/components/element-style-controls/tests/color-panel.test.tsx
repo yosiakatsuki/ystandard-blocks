@@ -1,19 +1,20 @@
+import { describe, it, expect, vi } from 'vitest';
 import React from 'react';
 import { render, screen } from '@testing-library/react';
 
 import { ElementBackgroundPanel } from '../color-panel';
 
-jest.mock( '@aktk/block-components/hooks/useThemeColors', () => ( {
+vi.mock( '@aktk/block-components/hooks/useThemeColors', () => ( {
 	__esModule: true,
 	default: () => [],
 } ) );
 
-jest.mock( '@aktk/block-components/hooks/useThemeGradient', () => ( {
+vi.mock( '@aktk/block-components/hooks/useThemeGradient', () => ( {
 	__esModule: true,
 	default: () => [],
 } ) );
 
-jest.mock(
+vi.mock(
 	'@aktk/block-components/wp-controls/color-gradient-settings-dropdown',
 	() => ( {
 		__esModule: true,
@@ -35,7 +36,7 @@ jest.mock(
 	} )
 );
 
-jest.mock( '@aktk/block-components/wp-controls/tools-panel', () => ( {
+vi.mock( '@aktk/block-components/wp-controls/tools-panel', () => ( {
 	ToolsPanel: ( {
 		children,
 		className,
@@ -52,7 +53,7 @@ describe( 'ElementBackgroundPanel', () => {
 				label="背景"
 				panelId="background-panel"
 				value={ undefined }
-				onChange={ jest.fn() }
+				onChange={ vi.fn() }
 			/>
 		);
 

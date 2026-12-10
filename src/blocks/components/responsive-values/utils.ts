@@ -8,12 +8,7 @@ import { stripUndefined } from '@aktk/block-components/utils/object';
 import type { ResponsiveValues } from './types';
 
 type ParseResponsiveValuesProps =
-	| ResponsiveValues
-	| string
-	| number
-	| boolean
-	| object
-	| undefined;
+	ResponsiveValues | string | number | boolean | object | undefined;
 
 export function parseResponsiveValues( values: ParseResponsiveValuesProps ) {
 	if ( undefined === values ) {

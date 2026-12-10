@@ -204,7 +204,7 @@ class Migration {
 							</form>
 						<?php else : ?>
 							<p>設定移行が完了しました。</p>
-							<p><a href="<?php echo esc_url_raw( admin_url( 'admin.php?page=' . Inline_Style::MENU_SLUG ) ); ?>">設定画面を開く</a></p>
+							<p><a href="<?php echo esc_url( admin_url( 'admin.php?page=' . Inline_Style::MENU_SLUG ) ); ?>">設定画面を開く</a></p>
 						<?php endif; ?>
 					</div>
 				</div>

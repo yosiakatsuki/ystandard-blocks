@@ -318,6 +318,10 @@ class Admin_Menu {
 		if ( ! Utility::verify_nonce( Config::NONCE_NAME, Config::NONCE_ACTION ) ) {
 			return false;
 		}
+		// admin_init は管理画面へアクセスできるすべてのユーザーで動くため、nonceに加えて設定変更の権限も確認する.
+		if ( ! current_user_can( 'manage_options' ) ) {
+			return false;
+		}
 		if ( ! isset( $_POST['ystdb-menu'] ) ) {
 			return false;
 		}

@@ -57,8 +57,8 @@ const getCustomHeadingStyle = (
 			...typographyOverrides,
 			fontSize: attributes.fontSize
 				? undefined
-				: attributes?.style?.typography?.fontSize ??
-				  attributes.customFontSize,
+				: ( attributes?.style?.typography?.fontSize ??
+					attributes.customFontSize ),
 		},
 		ystdb: {
 			customHeading: {

@@ -1,3 +1,4 @@
+import { describe, it, expect } from 'vitest';
 import { hasResponsiveLayoutValue, updateResponsiveLayout } from '../utils';
 
 describe( 'responsive-layout-control utils', () => {

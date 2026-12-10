@@ -46,7 +46,7 @@ export function FontSize( props ) {
 											min: 0,
 											max: 200,
 											default: undefined,
-									  } ),
+										} ),
 							fontSizeTablet:
 								! fontSizeTablet && fontSize.size
 									? fontSize.size
@@ -54,7 +54,7 @@ export function FontSize( props ) {
 											min: 0,
 											max: 200,
 											default: undefined,
-									  } ),
+										} ),
 							fontSizeMobile:
 								! fontSizeMobile && fontSize.size
 									? fontSize.size
@@ -62,7 +62,7 @@ export function FontSize( props ) {
 											min: 0,
 											max: 200,
 											default: undefined,
-									  } ),
+										} ),
 						} );
 					}
 					setAttributes( { useFontSizeResponsive: value } );

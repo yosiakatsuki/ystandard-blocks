@@ -164,13 +164,14 @@ class Balloon {
 	 * @return \WP_Error|\WP_HTTP_Response|\WP_REST_Response
 	 */
 	public function update_option( $request ) {
-		$data = $request->get_json_params();
+		// 設定値は画面やCSSとして出力されるため、保存前にタグを取り除く.
+		$data = Utility::sanitize_option_value( $request->get_json_params() );
 
 		$result[] = Option::update_section( 'balloon', $data );
 
 		return Api::create_response(
 			$result,
-			json_encode( $data )
+			wp_json_encode( $data )
 		);
 	}
 }
