@@ -1,6 +1,6 @@
 {
 	"name": "ystandard-blocks",
-	"version": "0.0.1",
+	"version": "3.27.0",
 	"description": "yStandard用ブロック追加プラグイン",
 	"scripts": {
 		"wp-env": "wp-env",

@@ -2,7 +2,7 @@
 # This file is distributed under the same license as the yStandard Blocks plugin.
 msgid ""
 msgstr ""
-"Project-Id-Version: yStandard Blocks 2.10.1-beta-1\n"
+"Project-Id-Version: yStandard Blocks 3.27.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/ystandard-blocks\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
