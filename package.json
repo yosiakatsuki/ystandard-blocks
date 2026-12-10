@@ -20,7 +20,7 @@
 		"build:icons": "node src/icons/create-svg-icon-list.js",
 		"build:admin": "wp-scripts build --config webpack.admin-menu.config.js && cp -f ./src/js/admin-menu/inline-style/schema.json ./assets/admin-menu/inline-style",
 		"build:app": "wp-scripts build --config webpack.app.config.js",
-		"build": "run-s build:css build:block build:shared-css build:icons build:admin build:app",
+		"build": "cross-env NODE_ENV=production run-s build:css build:block build:shared-css build:icons build:admin build:app",
 		"watch:css:postcss": "postcss temp/css/**/*.css --base temp/css --dir css --verbose -w",
 		"watch:css:sass": "sass src/sass:temp/css src/js:temp/css --no-source-map --no-stop-on-error -w",
 		"watch:css": "run-p watch:css:*",
