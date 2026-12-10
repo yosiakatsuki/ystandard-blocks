@@ -340,15 +340,25 @@ class Card_Block extends Dynamic_Block {
 			$class .= ' ' . $this->params['class'];
 		}
 		$target = '';
+		// リンクの開き方が指定されているときだけtarget属性を付ける.
 		if ( ! empty( $this->params['link_target'] ) ) {
-			$target = ' target="' . $this->params['link_target'] . '"';
+			$target = ' target="' . esc_attr( $this->params['link_target'] ) . '"';
 		}
 		$rel = '';
+		// rel が指定されているときだけrel属性を付ける.
 		if ( ! empty( $this->params['rel'] ) ) {
-			$rel = ' rel="' . $this->params['rel'] . '"';
+			$rel = ' rel="' . esc_attr( $this->params['rel'] ) . '"';
 		}
 
-		return "<a class=\"{$class}\" href=\"{$url}\" {$target}{$rel}>{$url}</a>";
+		// ブロックの属性やショートコードから任意の値が入るため、属性・URL・テキストをそれぞれエスケープする.
+		return sprintf(
+			'<a class="%s" href="%s"%s%s>%s</a>',
+			esc_attr( $class ),
+			esc_url( $url ),
+			$target,
+			$rel,
+			esc_html( $url )
+		);
 	}
 
 	/**
@@ -434,11 +444,13 @@ class Card_Block extends Dynamic_Block {
 		$class[]            = Utility::get_text_color_class( $args['title_color'] );
 		$args['link_class'] = Utility::get_class_names( $class );
 
+		// リンクの開き方が指定されているときだけtarget属性を付ける。属性値は投稿者が自由に入力できるためエスケープする.
 		if ( ! empty( $args['link_target'] ) ) {
-			$args['link_target'] = ' target="' . $args['link_target'] . '"';
+			$args['link_target'] = ' target="' . esc_attr( $args['link_target'] ) . '"';
 		}
+		// rel が指定されているときだけrel属性を付ける。属性値は投稿者が自由に入力できるためエスケープする.
 		if ( ! empty( $args['rel'] ) ) {
-			$args['rel'] = ' rel="' . $args['rel'] . '"';
+			$args['rel'] = ' rel="' . esc_attr( $args['rel'] ) . '"';
 		}
 		$style             = [];
 		$style[]           = Utility::get_text_color_style( $args['custom_title_color'] );
@@ -492,7 +504,7 @@ class Card_Block extends Dynamic_Block {
 				<?php endif; ?>
 				<div class="ystdb-card__text">
 					<div class="ystdb-card__title">
-						<a class="<?php echo $args['link_class']; ?>" href="<?php echo esc_url_raw( $args['url'] ); ?>"<?php echo $args['link_attr']; ?>><?php echo esc_html( $args['title'] ); ?></a>
+						<a class="<?php echo $args['link_class']; ?>" href="<?php echo esc_url( $args['url'] ); ?>"<?php echo $args['link_attr']; ?>><?php echo esc_html( $args['title'] ); ?></a>
 					</div>
 					<?php if ( $args['dscr'] ) : ?>
 						<div class="<?php echo $args['dscr_class']; ?>"<?php echo $args['dscr_style']; ?>>
@@ -686,7 +698,8 @@ class Card_Block extends Dynamic_Block {
 			/**
 			 * 情報取得
 			 */
-			$response = wp_remote_get( $url );
+			// 投稿者が指定したURLへサーバーから接続するため、内部ネットワーク向けのアドレスを拒否する wp_safe_remote_get を使う.
+			$response = wp_safe_remote_get( $url );
 			if ( is_array( $response ) && 200 === $response['response']['code'] ) {
 				$site_data['title'] = $this->get_site_title( $response['body'] );
 				$site_data['dscr']  = $this->get_site_description( $response['body'] );
@@ -781,8 +794,8 @@ class Card_Block extends Dynamic_Block {
 					'ystdb_card_site_thumbnail',
 					sprintf(
 						'<img src="%s" alt="%s">',
-						$image,
-						$this->params['title']
+						esc_url( $image ),
+						esc_attr( $this->params['title'] )
 					),
 					$this->params
 				);
@@ -858,7 +871,7 @@ class Card_Block extends Dynamic_Block {
 	 * @return string
 	 */
 	private function get_cache_key( $args ) {
-		return substr( self::CACHE_KEY . md5( serialize( $args ) ), 0, 45 );
+		return substr( self::CACHE_KEY . md5( wp_json_encode( $args ) ), 0, 45 );
 	}
 
 	/**

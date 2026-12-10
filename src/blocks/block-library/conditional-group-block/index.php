@@ -87,9 +87,10 @@ class Conditional_Group_Block_Block {
 			return '';
 		}
 
+		// 追加CSSクラスは投稿者が自由に入力できるため、class属性へ出す前にエスケープする.
 		return sprintf(
 			'<div class="%s"><div class="ystdb-conditional-group__inner">%s</div></div>',
-			trim( implode( ' ', $this->class_names ) ),
+			esc_attr( trim( implode( ' ', $this->class_names ) ) ),
 			$content
 		);
 	}
